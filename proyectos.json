@@ -1,0 +1,412 @@
+{
+  "metadata": {
+    "titulo": "Potenciales Proyectos de Almacenamiento por Bombeo",
+    "empresa": "Colbún S.A.",
+    "subgerencia": "Subgerencia de Proyectos Hidráulicos",
+    "fecha_evaluacion": "2026-03",
+    "regiones": ["Ñuble", "Biobío", "Antofagasta"],
+    "criterios_seleccion": {
+      "desnivel_minimo_m": 800,
+      "excepcion_desnivel": "Timón (505m)",
+      "longitud_max_tuberia_km": 5,
+      "superficie_min_embalse_ha": "10-15",
+      "altura_max_presa_m": 50,
+      "conexion_subestacion": "Entre Ríos",
+      "distancia_max_subestacion_km": 100,
+      "restricciones_territoriales": ["Parques Nacionales", "Áreas de Desarrollo Indígena"]
+    }
+  },
+  "proyectos": [
+    {
+      "id": "polcura1",
+      "nombre": "Polcura 1",
+      "region": "Biobío",
+      "variables_tecnicas": {
+        "ratio_LH": 3.3,
+        "desnivel_m": 1022,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Inviable",
+        "riesgo_comunitario": null,
+        "estado": "Descartado"
+      },
+      "riesgos_medioambientales": [
+        "Bosque Nativo de Preservación de Lleuque",
+        "Zona de Amortiguación Reserva de la Biosfera Corredor Biológico Nevados de Chillán",
+        "Sitio Prioritario regional",
+        "Coincide con hábitat del Huemul"
+      ],
+      "riesgos_comunitarios": [],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "rucue",
+      "nombre": "Rucúe",
+      "region": "Biobío",
+      "variables_tecnicas": {
+        "ratio_LH": 3.5,
+        "desnivel_m": 974,
+        "longitud_ducto_km": 3.49,
+        "altura_bruta_caida_m": 986,
+        "cota_min_m": 644,
+        "cota_max_m": 1620,
+        "potencial_acceso_zona_alta_km": 14,
+        "subestacion": "SE Entre Ríos – 75 km / SE Antuco – 20 km",
+        "area_embalse_inferior_m2": 147000,
+        "area_embalse_superior_m2": 168000,
+        "distancia_comunidad_km": 22.5,
+        "distancia_sitio_ambiental_km": 8.2,
+        "distancia_poblado_km": 0
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Medio",
+        "riesgo_comunitario": "Alto",
+        "estado": "Mayor potencial"
+      },
+      "riesgos_medioambientales": [
+        "Compensación de suelos agrícolas",
+        "Material particulado en caminos"
+      ],
+      "riesgos_comunitarios": [
+        "Actividad agrícola y posible tensión con canalistas",
+        "Turismo relevante",
+        "Asociaciones indígenas presentes en la comuna"
+      ],
+      "factores_favorables": [
+        "Mayor factibilidad ambiental",
+        "No hay o presencia de huemules es baja",
+        "Baja singularidad de flora",
+        "Bajo turismo y sinergia con otros proyectos"
+      ],
+      "medidas_mitigacion": [
+        "Control de ruido/polvo en caminos. Gestión vial",
+        "Gestión Hídrica",
+        "Plan turismo sustentable",
+        "Monitoreos participativos",
+        "No usar servicios básicos locales"
+      ],
+      "comentarios": "Zona del Embalse Inferior cuenta con pequeñas casas/galpones."
+    },
+    {
+      "id": "timon",
+      "nombre": "Timón",
+      "region": "Biobío",
+      "variables_tecnicas": {
+        "ratio_LH": 3.7,
+        "desnivel_m": 505,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Alto",
+        "riesgo_comunitario": "Alto",
+        "estado": "En evaluación"
+      },
+      "riesgos_medioambientales": [
+        "Zona de amortiguamiento Reserva de la Biosfera. Valor ambiental",
+        "Hábitat del Huemul",
+        "Está sobre un Humedal"
+      ],
+      "riesgos_comunitarios": [
+        "Actividad agrícola y posible tensión con canalistas",
+        "Turismo relevante y embalse",
+        "Asociaciones indígenas presentes en la comuna"
+      ],
+      "medidas_mitigacion": [],
+      "comentarios": "Excepción al criterio de desnivel mínimo de 800m."
+    },
+    {
+      "id": "proyecto3",
+      "nombre": "Proyecto 3",
+      "region": "Ñuble",
+      "variables_tecnicas": {
+        "ratio_LH": 3.8,
+        "desnivel_m": 893,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Alto",
+        "riesgo_comunitario": "Muy alto",
+        "estado": "En evaluación"
+      },
+      "riesgos_medioambientales": [
+        "Zona de amortiguamiento Reserva de la Biosfera. Valor ambiental",
+        "Proximidad a Humedales",
+        "Flora singular",
+        "Dentro de Sitio Prioritario regional"
+      ],
+      "riesgos_comunitarios": [
+        "Existen dos Asociaciones Indígenas",
+        "Actividad agrícola y apícola sensible",
+        "Requerimientos SEA sobre uso actual de predios y continuidad productiva"
+      ],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "polcura2",
+      "nombre": "Polcura 2",
+      "region": "Biobío",
+      "variables_tecnicas": {
+        "ratio_LH": 4.1,
+        "desnivel_m": 1039,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Inviable",
+        "riesgo_comunitario": null,
+        "estado": "Descartado"
+      },
+      "riesgos_medioambientales": [
+        "Mismos riesgos que Polcura 1: BNP Lleuque, Reserva de la Biosfera, Sitio Prioritario, Hábitat del Huemul"
+      ],
+      "riesgos_comunitarios": [],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "diguillin",
+      "nombre": "Diguillín",
+      "region": "Ñuble",
+      "variables_tecnicas": {
+        "ratio_LH": 4.5,
+        "desnivel_m": 894,
+        "longitud_ducto_km": 4.09,
+        "altura_bruta_caida_m": 895,
+        "cota_min_m": 795,
+        "cota_max_m": 1690,
+        "potencial_acceso_zona_alta_km": 10,
+        "subestacion": "SE Entre Ríos – 67 km",
+        "area_embalse_inferior_m2": 728780,
+        "area_embalse_superior_m2": 149717,
+        "distancia_comunidad_km": 45,
+        "distancia_sitio_ambiental_km": 0.5,
+        "distancia_poblado_km": 1.5
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Medio",
+        "riesgo_comunitario": "Alto",
+        "estado": "Mayor potencial"
+      },
+      "riesgos_medioambientales": [
+        "Zona de Interés Turístico ZOIT de Pinto",
+        "Zona de transición Reserva de la Biosfera. Valor ambiental"
+      ],
+      "riesgos_comunitarios": [
+        "Mesa Indígena y Asoc. Indígena",
+        "Turismo intenso y festividades",
+        "Sensibilidad por disminución de caudales",
+        "Saturación vial"
+      ],
+      "medidas_mitigacion": [
+        "Evaluación turística y Gestión Vial",
+        "Caracterización de Grupos de Medio Humano",
+        "Vincular LBMH con ruido, vibraciones y aire",
+        "No usar servicios locales",
+        "Plan de reasentamiento en caso de ser necesario, Guía SEA"
+      ],
+      "comentarios": "Zona del Embalse Inferior se encuentra sobre el cauce del río. Se encuentra en zona de transición y amortiguamiento de la Reserva de la Biosfera."
+    },
+    {
+      "id": "peuchen",
+      "nombre": "Peuchén",
+      "region": "Biobío",
+      "variables_tecnicas": {
+        "ratio_LH": 4.5,
+        "desnivel_m": 1013,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Inviable",
+        "riesgo_comunitario": null,
+        "estado": "Descartado"
+      },
+      "riesgos_medioambientales": [
+        "BNP de Lleuque",
+        "Singularidad de la flora",
+        "Efectos sinérgicos mini central Hidroeléctrica Aillín",
+        "Efectos sinérgicos mini central Hidroeléctrica Las Juntas"
+      ],
+      "riesgos_comunitarios": [],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "proyecto1",
+      "nombre": "Proyecto 1",
+      "region": "Ñuble",
+      "variables_tecnicas": {
+        "ratio_LH": 4.5,
+        "desnivel_m": 1023,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Alto",
+        "riesgo_comunitario": "Alto",
+        "estado": "En evaluación"
+      },
+      "riesgos_medioambientales": [
+        "Zona de amortiguamiento Reserva de la Biosfera. Valor ambiental",
+        "Proximidad a Humedales",
+        "Flora singular",
+        "Hábitat del Huemul"
+      ],
+      "riesgos_comunitarios": [
+        "Comunidad y Asoc. Indígena",
+        "Rutas arrieras y veranadas",
+        "Turismo"
+      ],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "proyecto2",
+      "nombre": "Proyecto 2",
+      "region": "Ñuble",
+      "variables_tecnicas": {
+        "ratio_LH": 5.1,
+        "desnivel_m": 978,
+        "longitud_ducto_km": null,
+        "altura_bruta_caida_m": null,
+        "cota_min_m": null,
+        "cota_max_m": null,
+        "potencial_acceso_zona_alta_km": null,
+        "subestacion": null,
+        "area_embalse_inferior_m2": null,
+        "area_embalse_superior_m2": null,
+        "distancia_comunidad_km": null,
+        "distancia_sitio_ambiental_km": null,
+        "distancia_poblado_km": null
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": "Alto",
+        "riesgo_comunitario": "Alto",
+        "estado": "En evaluación"
+      },
+      "riesgos_medioambientales": [
+        "Zona de amortiguamiento Reserva de la Biosfera. Valor ambiental",
+        "Proximidad a Humedales",
+        "Flora singular"
+      ],
+      "riesgos_comunitarios": [
+        "Actividades ganaderas, agrícolas (subsistencia) y apicultura",
+        "Rutas arrieras",
+        "Turismo"
+      ],
+      "medidas_mitigacion": []
+    },
+    {
+      "id": "cb_paposo",
+      "nombre": "CB Paposo",
+      "region": "Antofagasta",
+      "variables_tecnicas": {
+        "ratio_LH": 3.0,
+        "desnivel_m": 1544,
+        "longitud_ducto_km": 4.2,
+        "altura_bruta_caida_m": 1500,
+        "cota_min_m": 82,
+        "cota_max_m": 1600,
+        "potencial_acceso_zona_alta_km": 70,
+        "subestacion": "Parinas – 72 km",
+        "area_embalse_inferior_m2": 346792,
+        "area_embalse_superior_m2": 147609,
+        "distancia_comunidad_km": 0.4,
+        "distancia_sitio_ambiental_km": 0,
+        "distancia_poblado_km": 0.4
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": null,
+        "riesgo_comunitario": null,
+        "estado": "Referencia técnica"
+      },
+      "riesgos_medioambientales": [],
+      "riesgos_comunitarios": [],
+      "medidas_mitigacion": [],
+      "comentarios": "A 4 km de Paposo. Sitio ambiental prioritario sobre el proyecto (0 mts)."
+    },
+    {
+      "id": "cb_mejillones",
+      "nombre": "CB Mejillones",
+      "region": "Antofagasta",
+      "variables_tecnicas": {
+        "ratio_LH": 2.6,
+        "desnivel_m": 1004,
+        "longitud_ducto_km": 2.86,
+        "altura_bruta_caida_m": 1000,
+        "cota_min_m": 110,
+        "cota_max_m": 1112,
+        "potencial_acceso_zona_alta_km": 45,
+        "subestacion": "17,8 km",
+        "area_embalse_inferior_m2": 170000,
+        "area_embalse_superior_m2": 142000,
+        "distancia_comunidad_km": 0,
+        "distancia_sitio_ambiental_km": 23,
+        "distancia_poblado_km": 14
+      },
+      "evaluacion": {
+        "riesgo_medioambiental": null,
+        "riesgo_comunitario": null,
+        "estado": "Referencia técnica"
+      },
+      "riesgos_medioambientales": [],
+      "riesgos_comunitarios": [],
+      "medidas_mitigacion": []
+    }
+  ]
+}

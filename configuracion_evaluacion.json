@@ -1,0 +1,105 @@
+{
+  "configuracion_evaluacion": {
+    "version": "1.0",
+    "fecha": "2026-03",
+    "variables_tecnicas": {
+      "ratio_LH": {
+        "descripcion": "Relación entre longitud de tubería y altura de caída",
+        "unidad": "adimensional",
+        "maximo_permitido": 10,
+        "rango_optimo": [2.0, 4.0],
+        "peso_evaluacion": 0.25
+      },
+      "desnivel_m": {
+        "descripcion": "Diferencia de altura entre embalse superior e inferior",
+        "unidad": "metros",
+        "minimo_requerido": 800,
+        "rango_optimo": [900, 1500],
+        "peso_evaluacion": 0.20
+      },
+      "longitud_ducto_km": {
+        "descripcion": "Longitud de la tubería de aducción/impulsión",
+        "unidad": "kilómetros",
+        "maximo_permitido": 5,
+        "peso_evaluacion": 0.10
+      },
+      "area_embalses_m2": {
+        "descripcion": "Superficie disponible para embalses (inferior y superior)",
+        "unidad": "metros cuadrados",
+        "minimo_por_embalse_ha": 10,
+        "peso_evaluacion": 0.10
+      },
+      "distancia_subestacion_km": {
+        "descripcion": "Distancia a subestación de conexión eléctrica",
+        "unidad": "kilómetros",
+        "maximo_permitido": 100,
+        "subestacion_referencia": "Entre Ríos",
+        "peso_evaluacion": 0.10
+      },
+      "altura_max_presa_m": {
+        "descripcion": "Altura máxima de presa basada en área y pendiente",
+        "unidad": "metros",
+        "valor_referencia": 50,
+        "peso_evaluacion": 0.05
+      }
+    },
+    "variables_riesgo_medioambiental": {
+      "niveles": ["Inviable", "Alto", "Medio", "Bajo"],
+      "peso_evaluacion": 0.30,
+      "factores": [
+        "Bosque Nativo de Preservación (BNP)",
+        "Reserva de la Biosfera (zona núcleo/amortiguamiento/transición)",
+        "Sitio Prioritario regional",
+        "Hábitat de fauna protegida (Huemul)",
+        "Proximidad a humedales",
+        "Singularidad de flora",
+        "Parque Nacional",
+        "Área de Desarrollo Indígena (ADI)",
+        "Efectos sinérgicos con otros proyectos",
+        "Compensación de suelos agrícolas",
+        "Zona de Interés Turístico (ZOIT)"
+      ]
+    },
+    "variables_riesgo_comunitario": {
+      "niveles": ["Muy alto", "Alto", "Medio", "Bajo"],
+      "peso_evaluacion": 0.20,
+      "factores": [
+        "Asociaciones y comunidades indígenas",
+        "Actividad agrícola y apícola",
+        "Rutas arrieras y veranadas",
+        "Turismo y festividades",
+        "Requerimientos SEA",
+        "Tensión con canalistas",
+        "Saturación vial",
+        "Sensibilidad por disminución de caudales"
+      ]
+    }
+  },
+  "contexto_territorial": {
+    "reserva_biosfera": {
+      "nombre": "Corredor Biológico Nevados de Chillán - Laguna del Laja",
+      "declaracion": "UNESCO 2011",
+      "zonas": ["Zona núcleo: Parques y Reservas Nacionales", "Zona de amortiguamiento", "Zona de transición"]
+    },
+    "areas_protegidas": [
+      "Reserva Nacional Ñuble",
+      "Parque Nacional Laguna del Laja",
+      "Sitio Prioritario Nevados de Chillán",
+      "Sitio Prioritario Río Polcura",
+      "ADI Alto Biobío / CONADI Alto Biobío"
+    ],
+    "subestaciones": [
+      { "nombre": "SE Entre Ríos", "region": "Biobío" },
+      { "nombre": "SE Charrúa", "region": "Biobío" },
+      { "nombre": "SE Los Notros", "region": "Biobío" },
+      { "nombre": "SE Antuco", "region": "Biobío" },
+      { "nombre": "Parinas", "region": "Antofagasta" }
+    ]
+  },
+  "pasos_siguientes": [
+    "Validar aspectos técnicos de la tubería y embalses",
+    "Proyectar obras para asegurar superficie disponible",
+    "Revisar proyecto con Gerencia de Gestión del Patrimonio",
+    "Estimar CAPEX y revisar evaluación económica del proyecto"
+  ]
+}

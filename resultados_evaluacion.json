@@ -1,0 +1,73 @@
+{
+  "resumen_evaluacion": {
+    "fecha": "2026-03",
+    "total_proyectos": 11,
+    "por_region": {
+      "Ñuble": { "total": 4, "ids": ["proyecto1", "proyecto2", "proyecto3", "diguillin"] },
+      "Biobío": { "total": 5, "ids": ["polcura1", "polcura2", "rucue", "timon", "peuchen"] },
+      "Antofagasta": { "total": 2, "ids": ["cb_paposo", "cb_mejillones"] }
+    },
+    "clasificacion": {
+      "inviables": {
+        "proyectos": ["polcura1", "polcura2", "peuchen"],
+        "razon_principal": "Bosque Nativo de Preservación de Lleuque y otros factores ambientales críticos"
+      },
+      "riesgo_muy_alto": {
+        "proyectos": ["proyecto3"],
+        "razon_principal": "Asociaciones indígenas, actividad agrícola/apícola, requerimientos SEA"
+      },
+      "riesgo_alto": {
+        "proyectos": ["proyecto1", "proyecto2", "timon"],
+        "razon_principal": "Combinación de riesgos ambientales y comunitarios altos"
+      },
+      "mayor_potencial": {
+        "proyectos": ["rucue", "diguillin"],
+        "razon_principal": "Riesgo medioambiental medio con medidas de mitigación identificadas"
+      },
+      "referencia_tecnica": {
+        "proyectos": ["cb_paposo", "cb_mejillones"],
+        "razon_principal": "Proyectos en Antofagasta sin evaluación ambiental/comunitaria completa"
+      }
+    },
+    "ranking_tecnico": [
+      { "posicion": 1, "id": "cb_mejillones", "ratio_LH": 2.6, "desnivel_m": 1004, "nota": "Mejor ratio L/H" },
+      { "posicion": 2, "id": "cb_paposo", "ratio_LH": 3.0, "desnivel_m": 1544, "nota": "Mayor desnivel de toda la cartera" },
+      { "posicion": 3, "id": "polcura1", "ratio_LH": 3.3, "desnivel_m": 1022, "nota": "Inviable por MA" },
+      { "posicion": 4, "id": "rucue", "ratio_LH": 3.5, "desnivel_m": 974, "nota": "Mejor proyecto viable en Sur" },
+      { "posicion": 5, "id": "timon", "ratio_LH": 3.7, "desnivel_m": 505, "nota": "Bajo desnivel (excepción)" },
+      { "posicion": 6, "id": "proyecto3", "ratio_LH": 3.8, "desnivel_m": 893, "nota": "Riesgo comunitario muy alto" },
+      { "posicion": 7, "id": "polcura2", "ratio_LH": 4.1, "desnivel_m": 1039, "nota": "Inviable por MA" },
+      { "posicion": 8, "id": "diguillin", "ratio_LH": 4.5, "desnivel_m": 894, "nota": "Segundo mejor proyecto viable" },
+      { "posicion": 9, "id": "peuchen", "ratio_LH": 4.5, "desnivel_m": 1013, "nota": "Inviable por MA" },
+      { "posicion": 10, "id": "proyecto1", "ratio_LH": 4.5, "desnivel_m": 1023, "nota": "Riesgo doble alto" },
+      { "posicion": 11, "id": "proyecto2", "ratio_LH": 5.1, "desnivel_m": 978, "nota": "Peor ratio L/H" }
+    ],
+    "conclusiones": {
+      "rucue": {
+        "fortalezas": [
+          "Mayor factibilidad ambiental de los proyectos viables",
+          "Baja presencia de huemules",
+          "Baja singularidad de flora",
+          "Bajo turismo y sinergia con otros proyectos"
+        ],
+        "debilidades": [
+          "Riesgo alto por compensación de suelos",
+          "Material particulado en caminos",
+          "Acuerdo con canalistas necesario"
+        ]
+      },
+      "diguillin": {
+        "fortalezas": [
+          "Zona de transición (no amortiguamiento) de la Reserva de la Biosfera",
+          "Mayor distancia a comunidades (45 km)"
+        ],
+        "debilidades": [
+          "Turismo intenso y festividades",
+          "Asociaciones indígenas en comuna de Pinto",
+          "Sensibilidad por disminución de caudales",
+          "Saturación vial"
+        ]
+      }
+    }
+  }
+}

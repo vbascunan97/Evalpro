@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colbún — Evaluación Pump Storage</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0c0f14; --bg2: #151921; --bg3: #1c2230; --card: #181d28;
+  --text: #e8eaf0; --text2: #8c93a4; --text3: #5a6275;
+  --green: #4ade80; --green-bg: rgba(74,222,128,0.1);
+  --yellow: #fbbf24; --yellow-bg: rgba(251,191,36,0.1);
+  --red: #f87171; --red-bg: rgba(248,113,113,0.1);
+  --orange: #fb923c; --orange-bg: rgba(251,146,60,0.1);
+  --blue: #60a5fa; --blue-bg: rgba(96,165,250,0.1);
+  --teal: #2dd4bf; --teal-bg: rgba(45,212,191,0.1);
+  --border: rgba(255,255,255,0.06);
+  --radius: 12px; --radius-sm: 8px;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+.container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.header h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+.header h1 span { color: var(--green); }
+.header .subtitle { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.header .brand { font-size: 13px; color: var(--text3); text-align: right; }
+.header .brand strong { color: var(--teal); font-weight: 500; }
+.metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 2rem; }
+.metric { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.metric .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.metric .val { font-size: 28px; font-weight: 600; letter-spacing: -1px; }
+.metric .sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem; }
+.chart-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.chart-box h3 { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+.chart-box .canvas-wrap { position: relative; width: 100%; height: 300px; }
+.legend { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.legend span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+.legend .dot { width: 10px; height: 10px; border-radius: 3px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.section-header h2 { font-size: 18px; font-weight: 500; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text2); cursor: pointer; transition: all 0.2s; }
+.filters button:hover { border-color: var(--text3); color: var(--text); }
+.filters button.active { background: var(--green-bg); color: var(--green); border-color: rgba(74,222,128,0.3); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
+.pcard { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+.pcard:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.pcard.inviable { opacity: 0.4; }
+.pcard .status-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.pcard .pname { font-size: 16px; font-weight: 500; margin: 8px 0 2px; }
+.pcard .pregion { font-size: 12px; color: var(--text3); margin-bottom: 12px; }
+.pcard .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pcard .pstats .stat { }
+.pcard .pstats .stat-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.3px; }
+.pcard .pstats .stat-val { font-size: 15px; font-weight: 500; margin-top: 2px; }
+.tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.badge-inv { background: var(--red-bg); color: var(--red); }
+.badge-muy-alto { background: var(--orange-bg); color: var(--orange); }
+.badge-alto { background: var(--yellow-bg); color: var(--yellow); }
+.badge-medio { background: var(--green-bg); color: var(--green); }
+.badge-ref { background: var(--blue-bg); color: var(--blue); }
+.detail-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; display: none; animation: slideIn 0.3s ease; }
+.detail-panel.open { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.detail-panel .dp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+.detail-panel h2 { font-size: 22px; font-weight: 600; }
+.detail-panel .dp-sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.close-btn { background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 16px; font-size: 12px; cursor: pointer; color: var(--text2); font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+.close-btn:hover { border-color: var(--text3); color: var(--text); }
+.detail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.ditem { background: var(--bg2); border-radius: var(--radius-sm); padding: 12px 14px; }
+.ditem .dl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.3px; }
+.ditem .dv { font-size: 16px; font-weight: 500; margin-top: 4px; }
+.risk-section { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.risk-section h4 { font-size: 12px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.risk-list { font-size: 13px; line-height: 1.8; color: var(--text2); }
+.risk-list .item { padding-left: 16px; position: relative; }
+.risk-list .item::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; }
+.risk-list .item.r-ma::before { background: var(--red); }
+.risk-list .item.r-com::before { background: var(--yellow); }
+.risk-list .item.r-med::before { background: var(--green); }
+.export-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 8px 20px; border-radius: 20px; border: 1px solid rgba(74,222,128,0.3); background: var(--green-bg); color: var(--green); cursor: pointer; transition: all 0.2s; }
+.export-btn:hover { background: rgba(74,222,128,0.2); }
+@media (max-width: 900px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .charts-row { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Evaluación <span>pump storage</span></h1>
+      <div class="subtitle">Potenciales proyectos de almacenamiento por bombeo — Ñuble, Biobío, Antofagasta</div>
+    </div>
+    <div class="brand">
+      <strong>Colbún S.A.</strong><br>
+      Subgerencia de Proyectos Hidráulicos<br>
+      Marzo 2026
+    </div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="charts-row">
+    <div class="chart-box">
+      <h3>Ratio L/H vs desnivel</h3>
+      <div class="legend" id="legend1"></div>
+      <div class="canvas-wrap"><canvas id="bubbleChart"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <h3>Clasificación de riesgo por proyecto</h3>
+      <div class="legend" id="legend2"></div>
+      <div class="canvas-wrap"><canvas id="riskChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Cartera de proyectos</h2>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="filters" id="filters"></div>
+      <button class="export-btn" onclick="exportJSON()">Exportar JSON</button>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detailPanel"></div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</div>
+
+<script>
+const P=[{id:"polcura1",name:"Polcura 1",region:"Biobío",ratio:3.3,desnivel:1022,rCom:null,rMA:"Inviable",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Bosque Nativo de Preservación de Lleuque","Zona Amortiguación Reserva de la Biosfera","Sitio Prioritario regional","Hábitat del Huemul"],rCom_list:[],medidas:[]},{id:"rucue",name:"Rucúe",region:"Biobío",ratio:3.5,desnivel:974,rCom:"Alto",rMA:"Medio",ducto:3.49,cotaMin:644,cotaMax:1620,acceso:14,se:"SE Entre Ríos – 75 km / SE Antuco – 20 km",areaInf:147000,areaSup:168000,distCom:22.5,distSitio:8.2,distPob:0,rMA_list:["Compensación de suelos agrícolas","Material particulado en caminos"],rCom_list:["Actividad agrícola y tensión con canalistas","Turismo relevante","Asociaciones indígenas en la comuna"],medidas:["Control ruido/polvo, gestión vial","Gestión hídrica","Plan turismo sustentable","Monitoreos participativos","No usar servicios básicos locales"]},{id:"timon",name:"Timón",region:"Biobío",ratio:3.7,desnivel:505,rCom:"Alto",rMA:"Alto",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Zona amortiguamiento Reserva Biosfera","Hábitat del Huemul","Sobre un Humedal"],rCom_list:["Tensión con canalistas","Turismo relevante y embalse","Asociaciones indígenas en la comuna"],medidas:[]},{id:"proy3",name:"Proyecto 3",region:"Ñuble",ratio:3.8,desnivel:893,rCom:"Muy alto",rMA:"Alto",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Zona amortiguamiento Reserva Biosfera","Proximidad a Humedales","Flora singular","Sitio Prioritario regional"],rCom_list:["Dos Asociaciones Indígenas","Actividad agrícola y apícola sensible","Requerimientos SEA"],medidas:[]},{id:"polcura2",name:"Polcura 2",region:"Biobío",ratio:4.1,desnivel:1039,rCom:null,rMA:"Inviable",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Mismos riesgos que Polcura 1"],rCom_list:[],medidas:[]},{id:"diguillin",name:"Diguillín",region:"Ñuble",ratio:4.5,desnivel:894,rCom:"Alto",rMA:"Medio",ducto:4.09,cotaMin:795,cotaMax:1690,acceso:10,se:"SE Entre Ríos – 67 km",areaInf:728780,areaSup:149717,distCom:45,distSitio:0.5,distPob:1.5,rMA_list:["ZOIT de Pinto","Zona transición Reserva Biosfera"],rCom_list:["Mesa Indígena y Asoc. Indígena","Turismo intenso y festividades","Sensibilidad por caudales","Saturación vial"],medidas:["Evaluación turística y gestión vial","Caracterización medio humano","LBMH con ruido, vibraciones y aire","No usar servicios locales","Plan reasentamiento (Guía SEA)"]},{id:"peuchen",name:"Peuchén",region:"Biobío",ratio:4.5,desnivel:1013,rCom:null,rMA:"Inviable",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["BNP de Lleuque","Singularidad de la flora","Efectos sinérgicos mini central Aillín","Efectos sinérgicos mini central Las Juntas"],rCom_list:[],medidas:[]},{id:"proy1",name:"Proyecto 1",region:"Ñuble",ratio:4.5,desnivel:1023,rCom:"Alto",rMA:"Alto",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Zona amortiguamiento Reserva Biosfera","Proximidad a Humedales","Flora singular","Hábitat del Huemul"],rCom_list:["Comunidad y Asoc. Indígena","Rutas arrieras y veranadas","Turismo"],medidas:[]},{id:"proy2",name:"Proyecto 2",region:"Ñuble",ratio:5.1,desnivel:978,rCom:"Alto",rMA:"Alto",ducto:null,cotaMin:null,cotaMax:null,acceso:null,se:null,areaInf:null,areaSup:null,distCom:null,distSitio:null,distPob:null,rMA_list:["Zona amortiguamiento Reserva Biosfera","Proximidad a Humedales","Flora singular"],rCom_list:["Ganadería, agricultura y apicultura","Rutas arrieras","Turismo"],medidas:[]},{id:"paposo",name:"CB Paposo",region:"Antofagasta",ratio:3.0,desnivel:1544,rCom:null,rMA:null,ducto:4.2,cotaMin:82,cotaMax:1600,acceso:70,se:"Parinas – 72 km",areaInf:346792,areaSup:147609,distCom:0.4,distSitio:0,distPob:0.4,rMA_list:[],rCom_list:[],medidas:[]},{id:"mejillones",name:"CB Mejillones",region:"Antofagasta",ratio:2.6,desnivel:1004,rCom:null,rMA:null,ducto:2.86,cotaMin:110,cotaMax:1112,acceso:45,se:"17,8 km",areaInf:170000,areaSup:142000,distCom:0,distSitio:23,distPob:14,rMA_list:[],rCom_list:[],medidas:[]}];
+
+const riskVal=r=>r==="Inviable"?4:r==="Muy alto"?3:r==="Alto"?2:r==="Medio"?1:0;
+const statusColor=p=>p.rMA==="Inviable"?"var(--red)":p.rMA==="Alto"?"var(--yellow)":p.rMA==="Medio"?"var(--green)":"var(--blue)";
+const badgeClass=r=>r==="Inviable"?"badge-inv":r==="Muy alto"?"badge-muy-alto":r==="Alto"?"badge-alto":r==="Medio"?"badge-medio":"badge-ref";
+
+const viable=P.filter(p=>p.rMA!=="Inviable");
+const inviable=P.filter(p=>p.rMA==="Inviable");
+const regions=[...new Set(P.map(p=>p.region))];
+const best=P.reduce((a,b)=>a.ratio<b.ratio?a:b);
+const highest=P.reduce((a,b)=>a.desnivel>b.desnivel?a:b);
+
+document.getElementById("metrics").innerHTML=`
+<div class="metric"><div class="label">Total proyectos</div><div class="val">${P.length}</div><div class="sub">3 regiones evaluadas</div></div>
+<div class="metric"><div class="label">Viables</div><div class="val" style="color:var(--green)">${viable.length}</div><div class="sub">${inviable.length} descartados</div></div>
+<div class="metric"><div class="label">Mayor potencial</div><div class="val" style="color:var(--teal)">2</div><div class="sub">Rucúe y Diguillín</div></div>
+<div class="metric"><div class="label">Mejor ratio L/H</div><div class="val">${best.ratio}</div><div class="sub">${best.name}</div></div>
+<div class="metric"><div class="label">Mayor desnivel</div><div class="val">${highest.desnivel.toLocaleString()}m</div><div class="sub">${highest.name}</div></div>`;
+
+const regionColors={"Biobío":"#60a5fa","Ñuble":"#2dd4bf","Antofagasta":"#fb923c"};
+document.getElementById("legend1").innerHTML=regions.map(r=>`<span><span class="dot" style="background:${regionColors[r]}"></span>${r}</span>`).join("");
+document.getElementById("legend2").innerHTML=`<span><span class="dot" style="background:#f87171"></span>Medioambiental</span><span><span class="dot" style="background:#fbbf24"></span>Comunitario</span>`;
+
+new Chart(document.getElementById("bubbleChart"),{type:"bubble",data:{datasets:regions.map(r=>({label:r,data:P.filter(p=>p.region===r).map(p=>({x:p.ratio,y:p.desnivel,r:p.rMA==="Inviable"?5:9,name:p.name})),backgroundColor:regionColors[r]+"66",borderColor:regionColors[r],borderWidth:1.5}))},options:{responsive:true,maintainAspectRatio:false,layout:{padding:15},scales:{x:{title:{display:true,text:"Ratio L/H",color:"#5a6275",font:{size:11}},grid:{color:"rgba(255,255,255,0.04)"},ticks:{color:"#5a6275"},min:2,max:6},y:{title:{display:true,text:"Desnivel (m)",color:"#5a6275",font:{size:11}},grid:{color:"rgba(255,255,255,0.04)"},ticks:{color:"#5a6275"},min:400,max:1700}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.name}: L/H ${c.raw.x}, ${c.raw.y}m`}}}}});
+
+const rL=P.filter(p=>p.rMA&&p.rMA!=="Inviable").map(p=>p.name);
+const rD1=P.filter(p=>p.rMA&&p.rMA!=="Inviable").map(p=>riskVal(p.rMA));
+const rD2=P.filter(p=>p.rMA&&p.rMA!=="Inviable").map(p=>riskVal(p.rCom));
+
+new Chart(document.getElementById("riskChart"),{type:"bar",data:{labels:rL,datasets:[{label:"MA",data:rD1,backgroundColor:"#f8717166",borderColor:"#f87171",borderWidth:1},{label:"Com",data:rD2,backgroundColor:"#fbbf2466",borderColor:"#fbbf24",borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",scales:{x:{grid:{color:"rgba(255,255,255,0.04)"},ticks:{color:"#5a6275",callback:v=>["—","Medio","Alto","Muy alto","Inviable"][v]||""},min:0,max:4},y:{grid:{color:"rgba(255,255,255,0.04)"},ticks:{color:"#8c93a4",font:{size:11},autoSkip:false}}},plugins:{legend:{display:false}}}});
+
+let activeFilter="Todos";
+const filtersEl=document.getElementById("filters");
+["Todos",...regions,"Viables","Inviables"].forEach(f=>{const btn=document.createElement("button");btn.textContent=f;if(f==="Todos")btn.classList.add("active");btn.onclick=()=>{activeFilter=f;filtersEl.querySelectorAll("button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProjects();};filtersEl.appendChild(btn);});
+
+function renderProjects(){
+  const grid=document.getElementById("projectsGrid");
+  let list=P;
+  if(activeFilter==="Viables")list=viable;
+  else if(activeFilter==="Inviables")list=inviable;
+  else if(regions.includes(activeFilter))list=P.filter(p=>p.region===activeFilter);
+  grid.innerHTML=list.map(p=>`
+    <div class="pcard ${p.rMA==='Inviable'?'inviable':''}" onclick="showDetail('${p.id}')">
+      <div class="status-bar" style="background:${statusColor(p)}"></div>
+      <div class="pname">${p.name}</div>
+      <div class="pregion">${p.region}</div>
+      <div class="pstats">
+        <div class="stat"><div class="stat-label">Ratio L/H</div><div class="stat-val">${p.ratio}</div></div>
+        <div class="stat"><div class="stat-label">Desnivel</div><div class="stat-val">${p.desnivel.toLocaleString()} m</div></div>
+        ${p.ducto?`<div class="stat"><div class="stat-label">Ducto</div><div class="stat-val">${p.ducto} km</div></div>`:''}
+        ${p.cotaMax?`<div class="stat"><div class="stat-label">Cota máx</div><div class="stat-val">${p.cotaMax.toLocaleString()} m</div></div>`:''}
+      </div>
+      <div class="tags">
+        ${p.rMA?`<span class="badge ${badgeClass(p.rMA)}">MA: ${p.rMA}</span>`:'<span class="badge badge-ref">Ref. técnica</span>'}
+        ${p.rCom?`<span class="badge ${badgeClass(p.rCom)}">Com: ${p.rCom}</span>`:''}
+      </div>
+    </div>`).join("");
+}
+
+function showDetail(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const panel=document.getElementById("detailPanel");
+  panel.classList.add("open");
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  const tech=[p.ducto&&{l:"Longitud ducto",v:p.ducto+" km"},p.desnivel&&{l:"Altura bruta caída",v:p.desnivel.toLocaleString()+" m"},{l:"Ratio L/H",v:p.ratio},p.cotaMin!=null&&{l:"Cota mín.",v:p.cotaMin.toLocaleString()+" m"},p.cotaMax&&{l:"Cota máx.",v:p.cotaMax.toLocaleString()+" m"},p.acceso&&{l:"Acceso zona alta",v:p.acceso+" km"},p.se&&{l:"Subestación",v:p.se},p.areaInf&&{l:"Embalse inf.",v:(p.areaInf/1000).toFixed(0)+" mil m²"},p.areaSup&&{l:"Embalse sup.",v:(p.areaSup/1000).toFixed(0)+" mil m²"},p.distCom!=null&&{l:"Dist. comunidad",v:p.distCom===0?"Sobre (0m)":p.distCom<1?(p.distCom*1000)+" m":p.distCom+" km"},p.distSitio!=null&&{l:"Dist. sitio ambiental",v:p.distSitio===0?"Sobre (0m)":p.distSitio<1?(p.distSitio*1000)+" m":p.distSitio+" km"},p.distPob!=null&&{l:"Dist. poblado",v:p.distPob===0?"Sobre (0m)":p.distPob<1?(p.distPob*1000)+" m":p.distPob+" km"}].filter(Boolean);
+  panel.innerHTML=`
+    <div class="dp-header">
+      <div><h2>${p.name}</h2><div class="dp-sub">${p.region} · Ratio L/H ${p.ratio} · Desnivel ${p.desnivel.toLocaleString()} m</div>
+        <div class="tags" style="margin-top:8px">
+          ${p.rMA?`<span class="badge ${badgeClass(p.rMA)}">Medioambiental: ${p.rMA}</span>`:'<span class="badge badge-ref">MA: Sin evaluar</span>'}
+          ${p.rCom?`<span class="badge ${badgeClass(p.rCom)}">Comunitario: ${p.rCom}</span>`:'<span class="badge badge-ref">Com: Sin evaluar</span>'}
+        </div>
+      </div>
+      <button class="close-btn" onclick="document.getElementById('detailPanel').classList.remove('open')">Cerrar</button>
+    </div>
+    ${tech.length>2?`<div class="detail-grid">${tech.map(i=>`<div class="ditem"><div class="dl">${i.l}</div><div class="dv">${i.v}</div></div>`).join("")}</div>`:""}
+    ${p.rMA_list.length?`<div class="risk-section"><h4>Riesgos medioambientales</h4><div class="risk-list">${p.rMA_list.map(r=>`<div class="item r-ma">${r}</div>`).join("")}</div></div>`:""}
+    ${p.rCom_list.length?`<div class="risk-section"><h4>Riesgos comunitarios</h4><div class="risk-list">${p.rCom_list.map(r=>`<div class="item r-com">${r}</div>`).join("")}</div></div>`:""}
+    ${p.medidas.length?`<div class="risk-section"><h4>Medidas de mitigación</h4><div class="risk-list">${p.medidas.map(r=>`<div class="item r-med">${r}</div>`).join("")}</div></div>`:""}`;
+}
+
+function exportJSON(){
+  const data=JSON.stringify(P,null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="proyectos_pump_storage.json";
+  a.click();
+}
+
+renderProjects();
+</script>
+</body>
+</html>
